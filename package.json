@@ -1,0 +1,15 @@
+{
+  "name": "gifterra-multiplayer-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playable GIFTERRA browser prototype with four-player rooms",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

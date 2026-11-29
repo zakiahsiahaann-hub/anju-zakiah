@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#17152b">
+  <meta name="description" content="Jelajahi hutan ajaib GIFTERRA bersama hingga tiga teman.">
+  <title>GIFTERRA — The Lost Realm of Wonders</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="gate" class="screen gate-screen">
+    <div class="gate-card">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <p class="eyebrow">THE LOST REALM OF WONDERS</p>
+      <h1>GIFTERRA</h1>
+      <p class="intro">Sebuah dunia kecil penuh keajaiban, hadiah, dan teman baru.</p>
+      <form id="password-form">
+        <label for="password">Masukkan password untuk masuk</label>
+        <div class="password-row">
+          <input id="password" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter password" required>
+          <button class="primary-button" type="submit">Masuk <span>→</span></button>
+        </div>
+        <p id="password-error" class="form-error" role="alert"></p>
+      </form>
+      <p class="tiny-note">Prototype GIFTERRA · Multiplayer hingga 4 pemain</p>
+    </div>
+  </main>
+
+  <main id="lobby" class="screen lobby-screen hidden">
+    <header class="topbar"><a class="wordmark" href="#">✦ GIFTERRA</a><span class="topbar-note">ENCHANTED FOREST · MULTIPLAYER</span></header>
+    <section class="lobby-card">
+      <p class="eyebrow">PETUALANGANMU DIMULAI DI SINI</p>
+      <h2>Pilih penjelajahmu</h2>
+      <p class="muted">Ajak teman menjelajahi hutan ajaib. Satu room dapat menampung maksimal empat pemain.</p>
+      <div class="character-options" role="group" aria-label="Pilih karakter">
+        <button class="character-card selected" data-gender="female" type="button" aria-pressed="true">
+          <span class="avatar avatar-female"><i></i></span><strong>Perempuan</strong><small>Penjelajah berani</small>
+        </button>
+        <button class="character-card" data-gender="male" type="button" aria-pressed="false">
+          <span class="avatar avatar-male"><i></i></span><strong>Laki-laki</strong><small>Penjelajah tangguh</small>
+        </button>
+      </div>
+      <div class="form-grid">
+        <label>Nama penjelajah<input id="player-name" maxlength="16" value="Explorer" autocomplete="nickname"></label>
+        <label>Kode room <span class="label-hint">Bagikan kode yang sama ke teman</span><input id="room-code" maxlength="16" value="WONDER" autocapitalize="characters"></label>
+      </div>
+      <button id="start-game" class="primary-button start-button" type="button">Masuk ke Enchanted Forest <span>→</span></button>
+      <p id="lobby-error" class="form-error" role="alert"></p>
+      <div class="lobby-foot"><span>✦ Hingga 4 pemain per room</span><span>✦ Musik santai tersedia</span><span>✦ Bisa dimainkan di HP</span></div>
+    </section>
+    <footer class="page-footer">Explore the unknown · Discover the magic · Collect the wonders</footer>
+  </main>
+
+  <main id="game" class="game-screen hidden">
+    <canvas id="world" aria-label="Dunia permainan GIFTERRA"></canvas>
+    <header class="game-topbar">
+      <button id="back-to-lobby" class="icon-button" aria-label="Kembali ke lobby">←</button>
+      <div class="game-title"><b>✦ GIFTERRA</b><span>ENCHANTED FOREST</span></div>
+      <div class="room-pill"><span class="live-dot"></span><span id="room-label">ROOM WONDER</span><span id="player-count">1/4</span></div>
+      <button id="music-toggle" class="music-button" aria-pressed="false"><span>♫</span><span id="music-label">Musik: mati</span></button>
+    </header>
+    <aside class="quest-card"><span class="quest-icon">✧</span><div><small>PETUALANGAN PERTAMA</small><strong>Temukan kristal ajaib</strong><span id="crystal-progress">0 dari 5 ditemukan</span></div></aside>
+    <div id="player-list" class="player-list" aria-live="polite"></div>
+    <div class="game-hint"><kbd>WASD</kbd> bergerak <kbd>E</kbd> ambil kristal <span>·</span> <kbd>Shift</kbd> berlari</div>
+    <button id="interact-button" class="interact-button" aria-label="Ambil kristal di dekatmu">✦<small>AMBIL</small></button>
+    <div id="joystick" class="joystick" aria-label="Joystick gerak"><div id="joystick-knob" class="joystick-knob"></div></div>
+    <div id="toast" class="toast" role="status"></div>
+    <div class="mobile-tip">Seret joystick untuk bergerak · Ketuk ✦ untuk mengambil kristal</div>
+  </main>
+  <script src="/game.js" defer></script>
+</body>
+</html>
